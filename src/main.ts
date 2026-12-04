@@ -183,7 +183,7 @@ client.on(Events.GuildMemberRemove, async (member) => {
     if (!banned) await greet("goodbye", member);
 });
 
-// Removed from a server, Nexo forgets it: its settings, warnings, XP and tickets. Discord reports
+// Removed from a server, Nexo forgets it: its settings, warnings, XP and catches. Discord reports
 // a server that is only out of reach for a while differently (GuildUnavailable).
 client.on(Events.GuildDelete, (guild) => {
     try {

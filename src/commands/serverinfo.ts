@@ -24,7 +24,7 @@ export const serverinfo: Command = {
         // The member count stays current: Nexo hears of every join and leave (GuildMembers).
         const { guild } = interaction;
         const roles = guild.roles.cache.size - 1; // without @everyone, which every server has
-        // Threads, tickets among them, are not channels of their own.
+        // Threads are not channels of their own.
         const channels = guild.channels.cache.filter((channel) => !channel.isThread()).size;
         // The counts in one row, each number bold before what it counts.
         const counts = [

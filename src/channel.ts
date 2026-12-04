@@ -4,20 +4,8 @@ import type { Guild, GuildBasedChannel, MessageCreateOptions } from "discord.js"
 export const POST_PERMISSIONS = ["ViewChannel", "SendMessages", "EmbedLinks"] as const;
 /** What Nexo needs to post a card with a picture it drew, such as a welcome. */
 export const PICTURE_PERMISSIONS = [...POST_PERMISSIONS, "AttachFiles"] as const;
-/** What Nexo needs in a channel to run tickets there as private threads. */
-export const TICKET_PERMISSIONS = [
-    ...POST_PERMISSIONS,
-    "CreatePrivateThreads",
-    "SendMessagesInThreads",
-    "ManageThreads",
-    // To find the panel posted before, so setting up again changes it instead of adding one.
-    "ReadMessageHistory",
-] as const;
 /** Every channel permission Nexo checks, the names `texts.permissionNames` translates. */
-export type ChannelPermission =
-    | (typeof TICKET_PERMISSIONS)[number]
-    | (typeof PICTURE_PERMISSIONS)[number]
-    | "MentionEveryone";
+export type ChannelPermission = (typeof PICTURE_PERMISSIONS)[number] | "SendMessagesInThreads";
 
 /** The permissions Nexo still lacks in a channel; by default, those it needs to post cards. */
 export function missingPermissions(

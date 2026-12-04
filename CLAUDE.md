@@ -79,7 +79,7 @@
 - Commands: one file each in `src/commands/`, listed in `src/commands/index.ts`
 - Answer cards: `src/card.ts`; texts: `src/texts.ts` and `src/translations/`
 - Each server's settings: `src/settings.ts` (SQLite), copied daily by `src/backup.ts`; welcome and
-  goodbye: `src/greeting.ts`; automatic roles: `src/autorole.ts`; tickets: `src/commands/ticket.ts`;
+  goodbye: `src/greeting.ts`; automatic roles: `src/autorole.ts`;
   moderation checks: `src/moderation.ts`; mod log: `src/modlog.ts`; posting in a server's channel:
   `src/channel.ts`; level math: `src/leveling.ts`; earning XP, level roles and level-up cards:
   `src/levelup.ts`; icons, Heroicons and Nexo's own emojis (amber, bait, fish): `src/icons.ts`;

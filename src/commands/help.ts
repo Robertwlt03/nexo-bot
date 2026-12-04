@@ -10,7 +10,7 @@ const SECTIONS: Record<keyof Texts["helpSections"], readonly string[]> = {
     general: ["help", "info"],
     members: ["serverinfo", "userinfo", "avatar", "rank", "leaderboard"],
     games: ["fish"],
-    setup: ["welcome", "goodbye", "autorole", "levels", "levelrole", "modlog", "ticket"],
+    setup: ["welcome", "goodbye", "autorole", "levels", "levelrole", "modlog"],
     moderation: ["warn", "warnings", "timeout", "untimeout", "kick", "ban", "unban"],
 };
 

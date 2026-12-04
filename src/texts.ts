@@ -26,7 +26,6 @@ export const en = {
         modlog: "Logs in a channel what moderators do, through Nexo or Discord",
         rank: "Shows a member's level and XP",
         leaderboard: "Shows who has the most XP",
-        ticket: "Lets members open a private ticket with the team",
         levels: "Sets where level-ups appear, or turns them off",
         levelrole: "Gives members roles when they reach a level",
         fish: "Go fishing: collect fish, earn amber, buy rods",
@@ -68,11 +67,7 @@ export const en = {
         ViewChannel: "View Channel",
         SendMessages: "Send Messages",
         EmbedLinks: "Embed Links",
-        CreatePrivateThreads: "Create Private Threads",
         SendMessagesInThreads: "Send Messages in Threads",
-        ManageThreads: "Manage Threads and Posts",
-        ReadMessageHistory: "Read Message History",
-        MentionEveryone: "Mention @everyone, @here, and All Roles",
     },
     welcome: {
         defaultMessage: "Welcome, {user}! Glad you're here.",
@@ -160,26 +155,6 @@ export const en = {
     leaderboardYou: (place: number, level: number, xp: number) =>
         `Your place: **${place}** · Level ${level} · ${xp} XP`,
     leaderboardNoXp: "You have no XP yet. You earn it by writing messages.",
-    ticketPanelTitle: "Support",
-    ticketPanelText:
-        "Need help from the team? Open a ticket: a private thread only you and the team see.",
-    ticketOpenButton: "Open a ticket",
-    ticketCannotRun: (channel: string, missing: string) =>
-        `Nexo can't run tickets in ${channel} yet. Give it these permissions there: ${missing}.`,
-    ticketSetUp: (channel: string) =>
-        `The ticket button is in ${channel}. To stop new tickets, delete the message with the ` +
-        "button; open tickets stay.",
-    ticketTeamNotMentionable: (role: string) =>
-        `Nexo mentions the team in every ticket, and you may not mention ${role}. Make the role ` +
-        "mentionable, or ask someone who may mention every role.",
-    ticketUnavailable: "Nexo can't open tickets here right now. Please tell the team another way.",
-    ticketWarnEveryone: (channel: string) =>
-        `Careful: @everyone may not Send Messages in Threads in ${channel}, so members can't ` +
-        "write in their ticket. Allow it there; the channel itself can stay read-only.",
-    ticketWarnTeamSize: (role: string, channel: string) =>
-        `Careful: ${role} has 100 members or more, so Discord doesn't add them to new tickets. ` +
-        `Choose a smaller role, or give the team Manage Threads and Posts in ${channel} so it ` +
-        "sees every ticket.",
     levelUpsHere:
         "Level-ups now appear where the member writes: every level up to 10, after that every " +
         "fifth, and every level that gives a role.",
@@ -206,13 +181,6 @@ export const en = {
     dmNoReply: "Replies here don't reach the team.",
     dmNotDelivered:
         "The member didn't get a direct message: they don't accept any from this server.",
-    ticketTitle: "Ticket",
-    ticketHello: (member: string) => `${member}, tell us what it's about. The team answers here.`,
-    ticketTeam: "Team",
-    ticketCloseButton: "Close ticket",
-    ticketClosedBy: (member: string) => `Closed by ${member}.`,
-    ticketOpened: (thread: string) => `Your ticket: ${thread}`,
-    ticketAlreadyOpen: (thread: string) => `You already have a ticket open: ${thread}`,
     fishTitle: "Fishing",
     fishWelcome:
         "Pick a spot and cast. The shore always gives a fish; " +
@@ -311,11 +279,6 @@ export const commandTexts = {
     modlogSetupDescription: "Sets the channel for the mod log",
     modlogChannelDescription: "Where Nexo logs warnings, timeouts, kicks and bans",
     modlogOffDescription: "Turns the mod log off",
-    ticketSetupDescription: "Posts the button members open a ticket with",
-    ticketChannelDescription: "Where the button goes; each ticket is a private thread there",
-    ticketTeamName: "team",
-    ticketTeamDescription: "Who answers tickets; without it, those who may manage threads",
-    ticketMessageDescription: "The text above the button; leave it out for the default",
     levelsSetupDescription: "Sets where level-ups appear",
     levelsChannelDescription: "One channel for all level-ups; leave it out for where members write",
     levelsOffDescription: "Turns level-up messages off; XP and level roles stay",

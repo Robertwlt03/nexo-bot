@@ -22,7 +22,6 @@ export const de: Texts = {
         modlog: "Protokolliert in einem Kanal, was Moderatoren über Nexo oder Discord tun",
         rank: "Zeigt Level und XP eines Mitglieds",
         leaderboard: "Zeigt, wer die meisten XP hat",
-        ticket: "Lässt Mitglieder ein privates Ticket an das Team öffnen",
         levels: "Legt fest, wo Level-ups erscheinen, oder schaltet sie aus",
         levelrole: "Gibt Mitgliedern Rollen, wenn sie ein Level erreichen",
         fish: "Geh angeln: sammle Fische, verdiene Bernstein, kauf Angelruten",
@@ -66,11 +65,7 @@ export const de: Texts = {
         ViewChannel: "Kanal ansehen",
         SendMessages: "Nachrichten senden",
         EmbedLinks: "Links einbetten",
-        CreatePrivateThreads: "Private Threads erstellen",
         SendMessagesInThreads: "Nachrichten in Threads senden",
-        ManageThreads: "Threads und Posts verwalten",
-        ReadMessageHistory: "Nachrichtenverlauf lesen",
-        MentionEveryone: "Erwähnung von @everyone, @here und allen Rollen",
     },
     welcome: {
         defaultMessage: "Willkommen, {user}! Schön, dass du da bist.",
@@ -164,30 +159,6 @@ export const de: Texts = {
     leaderboardYou: (place: number, level: number, xp: number) =>
         `Dein Platz: **${place}** · Level ${level} · ${xp} XP`,
     leaderboardNoXp: "Du hast noch keine XP. Du sammelst sie, indem du Nachrichten schreibst.",
-    ticketPanelTitle: "Support",
-    ticketPanelText:
-        "Brauchst du Hilfe vom Team? Öffne ein Ticket: einen privaten Thread, den nur du und das " +
-        "Team sehen.",
-    ticketOpenButton: "Ticket öffnen",
-    ticketCannotRun: (channel: string, missing: string) =>
-        `Nexo kann in ${channel} noch keine Tickets führen. Gib ihm dort diese Berechtigungen: ` +
-        `${missing}.`,
-    ticketSetUp: (channel: string) =>
-        `Der Ticket-Button ist in ${channel}. Wenn keine neuen Tickets mehr kommen sollen, lösch ` +
-        "die Nachricht mit dem Button. Offene Tickets bleiben.",
-    ticketTeamNotMentionable: (role: string) =>
-        `Nexo erwähnt das Team in jedem Ticket, und du darfst ${role} nicht erwähnen. Mach die ` +
-        "Rolle erwähnbar, oder frag jemanden, der alle Rollen erwähnen darf.",
-    ticketUnavailable:
-        "Nexo kann hier gerade keine Tickets öffnen. Sag dem Team bitte auf anderem Weg Bescheid.",
-    ticketWarnEveryone: (channel: string) =>
-        `Achtung: @everyone darf in ${channel} keine „Nachrichten in Threads senden“, also ` +
-        "können Mitglieder in ihrem Ticket nicht schreiben. Erlaub es dort; der Kanal selbst " +
-        "kann schreibgeschützt bleiben.",
-    ticketWarnTeamSize: (role: string, channel: string) =>
-        `Achtung: ${role} hat 100 oder mehr Mitglieder, darum fügt Discord sie nicht zu neuen ` +
-        `Tickets hinzu. Wähl eine kleinere Rolle oder gib dem Team in ${channel} „Threads und ` +
-        "Posts verwalten“, damit es alle Tickets sieht.",
     levelUpsHere:
         "Level-ups erscheinen jetzt dort, wo das Mitglied schreibt: bis Level 10 jedes Level, " +
         "danach jedes fünfte und jedes, das eine Rolle gibt.",
@@ -214,14 +185,6 @@ export const de: Texts = {
     dmNoReply: "Antworten hier erreichen das Team nicht.",
     dmNotDelivered:
         "Das Mitglied hat keine Direktnachricht bekommen, weil es keine von diesem Server annimmt.",
-    ticketTitle: "Ticket",
-    ticketHello: (member: string) =>
-        `${member}, schreib kurz, worum es geht. Das Team antwortet hier.`,
-    ticketTeam: "Team",
-    ticketCloseButton: "Ticket schließen",
-    ticketClosedBy: (member: string) => `Geschlossen von ${member}.`,
-    ticketOpened: (thread: string) => `Dein Ticket: ${thread}`,
-    ticketAlreadyOpen: (thread: string) => `Du hast schon ein offenes Ticket: ${thread}`,
     fishTitle: "Angeln",
     fishWelcome:
         "Such dir eine Stelle aus und wirf aus. Am Ufer beißt immer ein Fisch, " +
