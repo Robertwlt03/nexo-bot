@@ -6,6 +6,15 @@ All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Removed
+
+- `/ticket` and everything behind it: the panel, the ticket card with its close button, and the
+  two tables that kept open tickets and panels, which Nexo now drops when it starts. Nexo has 20
+  commands. Ticket threads already open stay in Discord as ordinary private threads; their
+  buttons and the panel's now only answer that the command is gone, so delete the panel message.
+
 ## [0.1.0] - 2026-12-01
 
 ### Added
@@ -43,6 +52,7 @@ All notable changes to this project are listed here. The format follows
   channel, lying on a small board, a long board or the dock, by its size.
 - Nexo copies its database once a day into `backups/` beside it and keeps the last seven.
 
+[Unreleased]: https://github.com/Robertwlt03/nexo-bot/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/Robertwlt03/nexo-bot/releases/tag/v0.1.0
 
 <p align="center">

@@ -73,7 +73,7 @@ describe("commands", () => {
         const { listing, flags } = await helpFor(new PermissionsBitField());
         expect(listing).toContain("/rank");
         expect(listing).not.toContain("/warn");
-        expect(listing).not.toContain("/ticket");
+        expect(listing).not.toContain("/modlog");
         expect(Number(flags) & MessageFlags.Ephemeral).toBeTruthy();
     });
 });

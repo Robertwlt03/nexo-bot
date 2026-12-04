@@ -27,8 +27,6 @@ const ICONS = {
     timeout: "clock",
     ban: "no-symbol",
     undo: "check-circle",
-    ticket: "ticket",
-    closed: "lock-closed",
     bot: "cpu-chip",
     send: "paper-airplane",
     add: "plus-circle",

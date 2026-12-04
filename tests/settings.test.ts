@@ -122,27 +122,27 @@ describe("mod log", () => {
     });
 });
 
-describe("tickets", () => {
-    it("keep one open ticket per server and member until its thread is closed", () => {
-        const settings = openSettings(":memory:");
-        expect(settings.ticket("server", "lena")).toBeUndefined();
-        settings.saveTicket("server", "lena", "a");
-        settings.saveTicket("server", "lena", "b");
-        settings.saveTicket("other", "lena", "c");
-        expect(settings.ticket("server", "lena")).toBe("b");
-        settings.closeTicket("b");
-        expect(settings.ticket("server", "lena")).toBeUndefined();
-        expect(settings.ticket("other", "lena")).toBe("c");
-    });
-
-    it("remember one panel per channel, replaced when it is posted again", () => {
-        const settings = openSettings(":memory:");
-        expect(settings.ticketPanel("server", "support")).toBeUndefined();
-        settings.saveTicketPanel("server", "support", "first");
-        settings.saveTicketPanel("server", "support", "second");
-        settings.saveTicketPanel("server", "help", "third");
-        expect(settings.ticketPanel("server", "support")).toBe("second");
-        expect(settings.ticketPanel("server", "help")).toBe("third");
+describe("a database from before tickets were removed", () => {
+    it("loses the ticket tables, and forgetting a server still works", () => {
+        const folder = mkdtempSync(join(tmpdir(), "nexo-"));
+        try {
+            const path = join(folder, "nexo.sqlite");
+            const old = new DatabaseSync(path);
+            old.exec("CREATE TABLE ticket (guild_id TEXT, user_id TEXT, thread_id TEXT)");
+            old.exec("CREATE TABLE ticket_panel (guild_id TEXT, channel_id TEXT, message_id TEXT)");
+            old.close();
+            openSettings(path).forgetServer("server");
+            const check = new DatabaseSync(path);
+            const tables = check
+                .prepare("SELECT name FROM sqlite_master WHERE type = 'table'")
+                .all();
+            check.close();
+            const names = tables.map(({ name }) => name);
+            expect(names).not.toContain("ticket");
+            expect(names).not.toContain("ticket_panel");
+        } finally {
+            rmSync(folder, { recursive: true, force: true });
+        }
     });
 });
 
@@ -234,7 +234,6 @@ describe("forgetting a server", () => {
             settings.addWarning(server, "lena", "mod", "spam");
             settings.addXp(server, "lena", 50);
             settings.saveModlog(server, "log", Locale.German);
-            settings.saveTicket(server, "lena", "thread");
             settings.addAutorole(server, "role");
             settings.saveLevelRole(server, "role", 5);
             settings.saveAngler(server, "lena", angler);
@@ -246,7 +245,6 @@ describe("forgetting a server", () => {
         expect(settings.warnings("gone", "lena")).toEqual([]);
         expect(settings.totalXp("gone", "lena")).toBe(0);
         expect(settings.modlog("gone")).toBeUndefined();
-        expect(settings.ticket("gone", "lena")).toBeUndefined();
         expect(settings.autoroles("gone")).toEqual([]);
         expect(settings.levelRoles("gone")).toEqual([]);
         expect(settings.angler("gone", "lena")).toBeUndefined();

@@ -3,7 +3,7 @@
 </p>
 
 Nexo is the quiet community bot: levels with free role rewards, a mod log that also shows what
-moderators do in Discord itself, welcomes, tickets and moderation, answering each member in the
+moderators do in Discord itself, welcomes and moderation, answering each member in the
 language of their Discord (German or English). It never reads your messages. It is being rebuilt
 from scratch, one feature at a time: each command is tried on a real server before the next one
 lands.
@@ -25,7 +25,6 @@ lands.
 | `/kick`        | Removes a member from the server; they can join again                         |
 | `/ban`         | Bans someone, also before they join; `/unban` lifts it                        |
 | `/modlog`      | Logs moderation, Nexo's and Discord's own: `setup`, `off`; for admins         |
-| `/ticket`      | Posts a button that opens a private ticket thread with the team; for admins   |
 | `/rank`        | Shows a member's level, rank and XP, or yours                                 |
 | `/leaderboard` | Shows the ten members with the most XP, and privately your own place          |
 | `/levels`      | Sets where level-ups appear, or turns them off: `setup`, `off`, `reset`       |
@@ -51,11 +50,9 @@ bring along. Without make, the pnpm scripts of the same name work too, such as `
 3. **Invite it.** Under _OAuth2_, open the _URL Generator_, tick the scopes `bot` and
    `applications.commands` and the permissions _Send Messages_, _Embed Links_, _Attach Files_ (for
    the welcome and goodbye pictures), _Manage Roles_ (for automatic roles), _Timeout Members_,
-   _Kick Members_ and _Ban Members_ (for moderation), _View Audit Log_ (for the mod log), and
-   _Create Private Threads_, _Send Messages in Threads_, _Manage Threads and Posts_ and _Read
-   Message History_ (for tickets; with a team role that isn't mentionable also _Mention @everyone,
-   @here, and All Roles_), open the URL and pick your server. Nexo can only give roles
-   below its own highest role: in the server settings under _Roles_, drag Nexo's role above them.
+   _Kick Members_ and _Ban Members_ (for moderation) and _View Audit Log_ (for the mod log), open
+   the URL and pick your server. Nexo can only give roles below its own highest role: in the
+   server settings under _Roles_, drag Nexo's role above them.
 4. **Start it.**
 
    ```bash
@@ -63,7 +60,7 @@ bring along. Without make, the pnpm scripts of the same name work too, such as `
    make dev
    ```
 
-   The console shows `Nexo#1234 is online with 21 commands`. `make dev` restarts the bot whenever
+   The console shows `Nexo#1234 is online with 20 commands`. `make dev` restarts the bot whenever
    a file changes. `make` alone lists every command; most run the pnpm script of the same name.
 5. **Run it on a server.** Build it after every update, then start it:
 
@@ -105,7 +102,7 @@ is in, which can take Discord a moment.
   [Heroicons](https://heroicons.com) uploaded as the app's own emojis (`src/icons.ts`), and facts
   show as small gray labels above their values. What Nexo can do right away is a button on the card,
   and a hint to a command is a mention that puts the command into the message box. Mentions only
-  notify where a message is meant to: the welcome with `ping` on, and the team in a new ticket.
+  notify where a message is meant to: the welcome with `ping` on.
 - The welcome, the goodbye and `/rank` show a picture Nexo draws of the member
   (`src/images.ts`): an SVG rendered to PNG by [resvg](https://github.com/thx/resvg-js) in the
   [Geist](https://vercel.com/font) font, with [Noto Sans](https://notofonts.github.io) for the
@@ -117,7 +114,7 @@ is in, which can take Discord a moment.
 - Members earn 15 to 25 XP for a message, at most every 20 seconds; level _L_ needs
   5·_L_² + 50·_L_ + 50 more XP (`src/leveling.ts`). Nexo only learns that someone wrote
   (`GuildMessages`), never what: it does without the privileged _Message Content Intent_.
-  Private threads, such as tickets, earn no XP. XP stays when someone leaves, so a member who comes
+  Private threads earn no XP. XP stays when someone leaves, so a member who comes
   back keeps their level; `/levels reset` takes someone off the leaderboard. A level-up card
   appears for every level up to 10, then every fifth, and for every level that gives a role
   (`src/levelup.ts`).

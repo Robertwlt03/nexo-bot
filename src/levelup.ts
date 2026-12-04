@@ -34,7 +34,7 @@ export async function earnXp(
     settings: Settings,
     cooldowns: ReturnType<typeof xpCooldowns>,
 ): Promise<void> {
-    // Tickets and other private threads are talks with the team, not activity.
+    // Private threads are closed talks, not activity.
     if (message.channel.type === ChannelType.PrivateThread) return;
     if (!cooldowns.take(`${message.guildId}:${message.author.id}`, Date.now())) return;
     const earned = rollXp();

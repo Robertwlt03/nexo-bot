@@ -63,7 +63,7 @@ describe("earning XP", () => {
         expect(off.here.send).not.toHaveBeenCalled();
     });
 
-    it("gives no XP in private threads, such as tickets", async () => {
+    it("gives no XP in private threads", async () => {
         const { sent, settings } = message(ChannelType.PrivateThread);
         await earnXp(sent, settings, xpCooldowns());
         expect(settings.totalXp("server", "lena")).toBe(49);

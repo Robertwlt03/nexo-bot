@@ -70,13 +70,8 @@ export function openSettings(path: string) {
     if (!modlogColumns.some(({ name }) => name === "locale")) {
         database.exec("ALTER TABLE modlog ADD COLUMN locale TEXT NOT NULL DEFAULT 'en-US'");
     }
-    // A member's open ticket: one per member and server, so a second click finds the first one.
-    database.exec(`CREATE TABLE IF NOT EXISTS ticket (
-        guild_id TEXT NOT NULL,
-        user_id TEXT NOT NULL,
-        thread_id TEXT NOT NULL,
-        PRIMARY KEY (guild_id, user_id)
-    )`);
+    // Tickets were removed; their tables held only thread and message IDs nothing reads anymore.
+    database.exec("DROP TABLE IF EXISTS ticket; DROP TABLE IF EXISTS ticket_panel");
     // Where level-up cards go. No row: where the member wrote; a row without a channel: nowhere.
     database.exec(`CREATE TABLE IF NOT EXISTS level_up (
         guild_id TEXT PRIMARY KEY,
@@ -88,13 +83,6 @@ export function openSettings(path: string) {
         role_id TEXT NOT NULL,
         level INTEGER NOT NULL,
         PRIMARY KEY (guild_id, role_id)
-    )`);
-    // The message with the button that opens tickets, at most one per channel.
-    database.exec(`CREATE TABLE IF NOT EXISTS ticket_panel (
-        guild_id TEXT NOT NULL,
-        channel_id TEXT NOT NULL,
-        message_id TEXT NOT NULL,
-        PRIMARY KEY (guild_id, channel_id)
     )`);
     database.exec(`CREATE TABLE IF NOT EXISTS autorole (
         guild_id TEXT NOT NULL,
@@ -180,17 +168,6 @@ export function openSettings(path: string) {
     );
     const totalXp = (guildId: string, userId: string): number =>
         (selectXp.get(guildId, userId) as { total_xp: number } | undefined)?.total_xp ?? 0;
-    const selectTicket = database.prepare(
-        "SELECT thread_id FROM ticket WHERE guild_id = ? AND user_id = ?",
-    );
-    const saveTicket = database.prepare(`INSERT INTO ticket VALUES (?, ?, ?)
-        ON CONFLICT (guild_id, user_id) DO UPDATE SET thread_id = excluded.thread_id`);
-    const closeTicket = database.prepare("DELETE FROM ticket WHERE thread_id = ?");
-    const selectTicketPanel = database.prepare(
-        "SELECT message_id FROM ticket_panel WHERE guild_id = ? AND channel_id = ?",
-    );
-    const saveTicketPanel = database.prepare(`INSERT INTO ticket_panel VALUES (?, ?, ?)
-        ON CONFLICT (guild_id, channel_id) DO UPDATE SET message_id = excluded.message_id`);
     const resetXp = database.prepare("DELETE FROM xp WHERE guild_id = ? AND user_id = ?");
     const selectLevelUp = database.prepare("SELECT channel_id FROM level_up WHERE guild_id = ?");
     const saveLevelUp = database.prepare(`INSERT INTO level_up VALUES (?, ?)
@@ -314,28 +291,6 @@ export function openSettings(path: string) {
         },
         removeModlog(guildId: string): void {
             removeModlog.run(guildId);
-        },
-        /** The thread of a member's open ticket; undefined when they have none. */
-        ticket(guildId: string, userId: string): string | undefined {
-            const row = selectTicket.get(guildId, userId) as { thread_id: string } | undefined;
-            return row?.thread_id;
-        },
-        /** Keeps a member's new ticket; an older one of theirs is forgotten. */
-        saveTicket(guildId: string, userId: string, threadId: string): void {
-            saveTicket.run(guildId, userId, threadId);
-        },
-        closeTicket(threadId: string): void {
-            closeTicket.run(threadId);
-        },
-        /** The message with the ticket button in a channel; undefined when there is none. */
-        ticketPanel(guildId: string, channelId: string): string | undefined {
-            const row = selectTicketPanel.get(guildId, channelId) as
-                | { message_id: string }
-                | undefined;
-            return row?.message_id;
-        },
-        saveTicketPanel(guildId: string, channelId: string, messageId: string): void {
-            saveTicketPanel.run(guildId, channelId, messageId);
         },
         /** Takes a member off the leaderboard: their XP starts again at 0. */
         resetXp(guildId: string, userId: string): void {
